@@ -1,14 +1,16 @@
-/* Saúde + Ofertas — identidade: laranja principal, amarelo nas ofertas, verde em detalhes */
+/* Saúde + Ofertas — laranja principal, amarelo nas ofertas, verde em detalhes */
 
 :root {
-  --laranja: #F46A2A;      /* primeira tela, botões de entrada, marca */
-  --amarelo: #FFD34D;      /* etiquetas de oferta, símbolo de desconto, destaques */
-  --verde: #23523D;        /* ícones, bordas finas e detalhes de saúde */
-  --creme: #FFF8ED;        /* fundo das seções de leitura */
-  --texto: #102A21;        /* texto escuro: contraste alto em laranja, amarelo e creme */
+  --laranja: #F46A2A;
+  --amarelo: #FFD34D;
+  --verde: #23523D;
+  --creme: #FFF8ED;
+  --texto: #102A21;
   --branco: #FFFFFF;
-  --raio: 14px;
-  --espaco: clamp(16px, 4vw, 32px);
+  --raio-grande: 28px;
+  --raio: 18px;
+  --sombra: 0 18px 40px -18px rgba(16, 42, 33, 0.35);
+  --espaco: clamp(18px, 5vw, 40px);
 }
 
 *,
@@ -19,6 +21,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -58,17 +61,18 @@ code {
   border-radius: 4px;
 }
 
-/* Botões de entrada: laranja com contorno escuro, legível sobre laranja, amarelo e creme */
+/* Botões de entrada */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 14px 26px;
+  gap: 10px;
+  min-height: 56px;
+  padding: 14px 28px;
   border-radius: 999px;
   background: var(--laranja);
   color: var(--texto);
-  border: 3px solid var(--texto);
+  border: 2.5px solid var(--texto);
   font-weight: 800;
   font-size: 17px;
   text-align: center;
@@ -102,14 +106,15 @@ code {
 
 .botao--principal {
   width: 100%;
-  max-width: 360px;
+  max-width: 380px;
 }
 
 .botao--compacto {
-  min-height: 44px;
-  padding: 8px 16px;
+  min-height: 42px;
+  padding: 8px 18px;
   font-size: 15px;
   box-shadow: 0 4px 0 var(--texto);
+  background: var(--creme);
   white-space: nowrap;
 }
 
@@ -117,8 +122,8 @@ code {
 .destaque {
   background: var(--amarelo);
   color: var(--texto);
-  padding: 0 0.22em;
-  border-radius: 8px;
+  padding: 0 0.2em;
+  border-radius: 10px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -130,14 +135,13 @@ code {
   font-size: 14px;
   padding: 10px var(--espaco);
   text-align: center;
-  border-bottom: 3px solid var(--texto);
 }
 
 .aviso-convite[hidden] {
   display: none;
 }
 
-/* 1. Cabeçalho compacto em laranja */
+/* 1. Cabeçalho compacto com a logo original */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -146,115 +150,146 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px var(--espaco);
+  padding: 10px var(--espaco);
   background: var(--laranja);
-  border-bottom: 3px solid var(--verde);
+}
+
+.marca {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 0;
 }
 
 .marca img {
-  height: 26px;
+  height: 64px;
   width: auto;
 }
 
-/* 2. Primeira seção: laranja, com símbolo de desconto amarelo sobre disco verde */
+/* 2. Primeira seção: laranja, texto escuro e símbolo em painel verde */
 .hero {
   background: var(--laranja);
   color: var(--texto);
-  padding: 40px var(--espaco) 56px;
+  padding: 40px var(--espaco) 64px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 32px;
+  align-items: stretch;
+  gap: 36px;
 }
 
 .hero__texto {
-  width: 100%;
-  max-width: 560px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 18px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
+}
+
+.selo {
+  display: inline-block;
+  background: var(--texto);
+  color: var(--amarelo);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
 .hero h1 {
-  font-size: clamp(28px, 7vw, 46px);
-  line-height: 1.12;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: clamp(34px, 9vw, 58px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.025em;
   color: var(--texto);
 }
 
 .hero__descricao {
   font-size: 18px;
-  color: var(--texto);
-  max-width: 46ch;
   font-weight: 500;
+  max-width: 44ch;
 }
 
-.hero__imagem {
+/* Painel verde com o símbolo: detalhe de saúde */
+.hero__painel {
   position: relative;
+  background: var(--verde);
+  border: 2.5px solid var(--texto);
+  border-radius: var(--raio-grande);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  box-shadow: 0 10px 0 var(--texto);
+  overflow: hidden;
+}
+
+.hero__painel img {
   width: 100%;
   max-width: 240px;
+  height: auto;
 }
 
-/* Disco verde pequeno atrás do símbolo: detalhe de saúde */
-.hero__imagem::before {
-  content: "";
-  position: absolute;
-  inset: 6% 6% 6% 6%;
-  border-radius: 50%;
-  background: var(--verde);
-  border: 3px solid var(--texto);
-  z-index: 0;
-}
-
-.hero__imagem img {
-  position: relative;
-  z-index: 1;
-}
-
-/* 3. Categorias em creme */
+/* 3. Categorias em creme, cartões brancos */
 .secao {
-  padding: 48px var(--espaco);
+  padding: 56px var(--espaco);
 }
 
 .secao h2,
 .chamada-final h2 {
-  font-size: clamp(24px, 5.5vw, 32px);
-  line-height: 1.2;
-  font-weight: 800;
+  font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.02em;
   color: var(--texto);
-  margin-bottom: 24px;
-  text-align: center;
+  margin-bottom: 28px;
 }
 
 .lista-categorias {
   display: grid;
   gap: 16px;
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
   grid-template-columns: 1fr;
 }
 
 .categoria {
+  position: relative;
   background: var(--branco);
-  border-radius: var(--raio);
-  padding: 22px 22px 24px;
+  border-radius: var(--raio-grande);
+  padding: 26px 24px 28px;
   border: 2px solid var(--verde);
-  border-top: 8px solid var(--laranja);
+  transition: transform 0.2s ease;
 }
 
-/* Etiqueta amarela de oferta com texto escuro */
-.categoria h3 {
-  display: inline-block;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--texto);
+.categoria:hover {
+  transform: translateY(-4px);
+}
+
+.categoria__icone {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
   background: var(--amarelo);
-  border-radius: 999px;
-  padding: 2px 14px;
-  margin-bottom: 10px;
+  color: var(--verde);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.categoria__icone svg {
+  width: 28px;
+  height: 28px;
+}
+
+.categoria h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--texto);
+  margin-bottom: 8px;
 }
 
 .categoria p {
@@ -262,7 +297,7 @@ code {
   font-size: 16px;
 }
 
-/* 4. Como funciona */
+/* 4. Como funciona: passos lado a lado no computador */
 .como-funciona {
   background: var(--creme);
   border-top: 2px solid var(--verde);
@@ -271,55 +306,67 @@ code {
 .passos {
   display: grid;
   gap: 14px;
-  max-width: 620px;
+  max-width: 1000px;
   margin: 0 auto;
+  grid-template-columns: 1fr;
 }
 
 .passos li {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   background: var(--branco);
   border-radius: var(--raio);
   border: 2px solid var(--verde);
-  padding: 16px 18px;
-  color: var(--texto);
+  padding: 18px 20px;
 }
 
 .passo__numero {
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
   background: var(--laranja);
   color: var(--texto);
   border: 2px solid var(--texto);
-  font-weight: 800;
+  font-weight: 900;
+  font-size: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* 5. Chamada final em amarelo, com botão laranja */
+.passos p {
+  padding-top: 6px;
+}
+
+/* 5. Chamada final: cartão amarelo */
 .chamada-final {
+  padding: 40px var(--espaco) 56px;
+}
+
+.chamada-final__caixa {
+  max-width: 1000px;
+  margin: 0 auto;
   background: var(--amarelo);
-  color: var(--texto);
-  padding: 48px var(--espaco);
+  border: 2.5px solid var(--texto);
+  border-radius: var(--raio-grande);
+  padding: 48px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
   text-align: center;
-  border-top: 3px solid var(--texto);
+  box-shadow: 0 10px 0 var(--texto);
 }
 
 .chamada-final h2 {
   margin-bottom: 0;
 }
 
-/* Rodapé em verde: detalhe de saúde */
+/* Rodapé em verde */
 .rodape {
-  padding: 32px var(--espaco) 40px;
+  padding: 36px var(--espaco) 44px;
   background: var(--verde);
   color: var(--creme);
   font-size: 14px;
@@ -333,7 +380,6 @@ code {
 }
 
 .rodape__copy {
-  color: var(--creme);
   opacity: 0.85;
   margin-top: 4px;
 }
@@ -343,6 +389,20 @@ code {
   .lista-categorias {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .passos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .passos li {
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+  }
+
+  .passos p {
+    padding-top: 0;
+  }
 }
 
 @media (min-width: 768px) {
@@ -351,31 +411,35 @@ code {
   }
 
   .cabecalho {
-    padding: 14px 40px;
+    padding: 12px 40px;
   }
 
   .marca img {
-    height: 30px;
+    height: 76px;
   }
 
   .hero {
     flex-direction: row;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     gap: 56px;
-    padding: 72px 40px 80px;
-    text-align: left;
+    padding: 80px 40px 96px;
   }
 
   .hero__texto {
-    align-items: flex-start;
-    text-align: left;
-    max-width: 480px;
     flex: 1 1 0;
+    max-width: 560px;
   }
 
-  .hero__imagem {
+  .hero__painel {
     flex: 0 0 auto;
-    max-width: 340px;
+    width: 360px;
+    min-height: 360px;
+    padding: 40px;
+  }
+
+  .hero__painel img {
+    max-width: 280px;
   }
 
   .hero__descricao {
@@ -387,10 +451,14 @@ code {
   }
 
   .secao {
-    padding: 64px 40px;
+    padding: 72px 40px;
   }
 
   .chamada-final {
+    padding: 56px 40px 72px;
+  }
+
+  .chamada-final__caixa {
     padding: 64px 40px;
   }
 
@@ -400,17 +468,23 @@ code {
 }
 
 @media (min-width: 1100px) {
-  .hero {
-    padding: 88px 40px 96px;
+  .hero__painel {
+    width: 420px;
+    min-height: 420px;
   }
 
-  .hero__imagem {
-    max-width: 400px;
+  .hero__painel img {
+    max-width: 320px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .botao {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .botao,
+  .categoria {
     transition: none;
   }
 }
