@@ -1,4 +1,4 @@
-/* Saúde + Ofertas — laranja principal, amarelo nas ofertas, verde em detalhes */
+/* Saúde + Ofertas — campanha de ofertas: laranja dominante, amarelo nos destaques, verde em detalhes */
 
 :root {
   --laranja: #F46A2A;
@@ -7,10 +7,7 @@
   --creme: #FFF8ED;
   --texto: #102A21;
   --branco: #FFFFFF;
-  --raio-grande: 28px;
-  --raio: 18px;
-  --sombra: 0 18px 40px -18px rgba(16, 42, 33, 0.35);
-  --espaco: clamp(18px, 5vw, 40px);
+  --espaco: clamp(18px, 5vw, 48px);
 }
 
 *,
@@ -41,7 +38,6 @@ img {
 
 h1,
 h2,
-h3,
 p,
 ol,
 ul {
@@ -61,16 +57,15 @@ code {
   border-radius: 4px;
 }
 
-/* Botões de entrada */
+/* Botões */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 14px 28px;
+  min-height: 58px;
+  padding: 14px 30px;
   border-radius: 999px;
-  background: var(--laranja);
+  background: var(--amarelo);
   color: var(--texto);
   border: 2.5px solid var(--texto);
   font-weight: 800;
@@ -109,20 +104,20 @@ code {
   max-width: 380px;
 }
 
+/* Botão pequeno do cabeçalho */
 .botao--compacto {
-  min-height: 42px;
-  padding: 8px 18px;
-  font-size: 15px;
-  box-shadow: 0 4px 0 var(--texto);
-  background: var(--creme);
+  min-height: 38px;
+  padding: 6px 16px;
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--texto);
   white-space: nowrap;
 }
 
-/* Destaque de oferta: etiqueta amarela com texto escuro */
+/* Destaque: etiqueta amarela com texto escuro */
 .destaque {
   background: var(--amarelo);
   color: var(--texto);
-  padding: 0 0.2em;
+  padding: 0 0.18em;
   border-radius: 10px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -141,7 +136,7 @@ code {
   display: none;
 }
 
-/* 1. Cabeçalho compacto com a logo original */
+/* 1. Cabeçalho fino: nome em tipografia grossa, + em amarelo */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -150,162 +145,130 @@ code {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px var(--espaco);
+  padding: 12px var(--espaco);
   background: var(--laranja);
+  border-bottom: 2px solid var(--texto);
 }
 
 .marca {
-  display: block;
-  border-radius: 14px;
-  overflow: hidden;
-  line-height: 0;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.marca img {
-  height: 64px;
-  width: auto;
+.marca__mais {
+  color: var(--amarelo);
+  -webkit-text-stroke: 1px var(--texto);
+  paint-order: stroke fill;
 }
 
-/* 2. Primeira seção: laranja, texto escuro e símbolo em painel verde */
+/* 2. Primeira tela: laranja dominante, símbolo como peça principal */
 .hero {
   background: var(--laranja);
   color: var(--texto);
-  padding: 40px var(--espaco) 64px;
+  padding: 44px var(--espaco) 56px;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 36px;
+  align-items: flex-start;
+  gap: 40px;
 }
 
 .hero__texto {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  text-align: left;
   gap: 20px;
-}
-
-.selo {
-  display: inline-block;
-  background: var(--texto);
-  color: var(--amarelo);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 999px;
+  width: 100%;
 }
 
 .hero h1 {
-  font-size: clamp(34px, 9vw, 58px);
-  line-height: 1.05;
+  font-size: clamp(40px, 11vw, 68px);
+  line-height: 1.02;
   font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--texto);
 }
 
 .hero__descricao {
-  font-size: 18px;
-  font-weight: 500;
-  max-width: 44ch;
+  font-size: 19px;
+  font-weight: 600;
+  max-width: 34ch;
 }
 
-/* Painel verde com o símbolo: detalhe de saúde */
-.hero__painel {
-  position: relative;
-  background: var(--verde);
-  border: 2.5px solid var(--texto);
-  border-radius: var(--raio-grande);
-  padding: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 240px;
-  box-shadow: 0 10px 0 var(--texto);
-  overflow: hidden;
-}
-
-.hero__painel img {
+/* Símbolo sem caixa, com espaço ao redor */
+.hero__simbolo {
   width: 100%;
-  max-width: 240px;
+  max-width: 200px;
+  padding: 0;
+}
+
+.hero__simbolo img {
+  width: 100%;
   height: auto;
 }
 
-/* 3. Categorias em creme, cartões brancos */
+/* 3. Faixa leve com categorias */
+.faixa {
+  background: var(--branco);
+  border-top: 2px solid var(--texto);
+  border-bottom: 2px solid var(--texto);
+}
+
+.faixa__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  padding: 18px var(--espaco);
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.faixa__lista li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--verde);
+}
+
+.faixa__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--laranja);
+}
+
+/* 4. Como funciona: uma seção, três passos curtos */
 .secao {
-  padding: 56px var(--espaco);
+  padding: 72px var(--espaco);
 }
 
 .secao h2,
 .chamada-final h2 {
-  font-size: clamp(26px, 6vw, 36px);
-  line-height: 1.15;
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.1;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--texto);
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
-.lista-categorias {
-  display: grid;
-  gap: 16px;
-  max-width: 1000px;
-  margin: 0 auto;
-  grid-template-columns: 1fr;
-}
-
-.categoria {
-  position: relative;
-  background: var(--branco);
-  border-radius: var(--raio-grande);
-  padding: 26px 24px 28px;
-  border: 2px solid var(--verde);
-  transition: transform 0.2s ease;
-}
-
-.categoria:hover {
-  transform: translateY(-4px);
-}
-
-.categoria__icone {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--amarelo);
-  color: var(--verde);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-}
-
-.categoria__icone svg {
-  width: 28px;
-  height: 28px;
-}
-
-.categoria h3 {
-  font-size: 22px;
-  font-weight: 900;
-  color: var(--texto);
-  margin-bottom: 8px;
-}
-
-.categoria p {
-  color: var(--texto);
-  font-size: 16px;
-}
-
-/* 4. Como funciona: passos lado a lado no computador */
 .como-funciona {
   background: var(--creme);
-  border-top: 2px solid var(--verde);
 }
 
 .passos {
   display: grid;
-  gap: 14px;
+  gap: 28px;
   max-width: 1000px;
   margin: 0 auto;
   grid-template-columns: 1fr;
@@ -313,95 +276,72 @@ code {
 
 .passos li {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  background: var(--branco);
-  border-radius: var(--raio);
-  border: 2px solid var(--verde);
-  padding: 18px 20px;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 3px solid var(--verde);
 }
 
 .passo__numero {
-  flex: 0 0 auto;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: var(--laranja);
-  color: var(--texto);
-  border: 2px solid var(--texto);
+  font-size: 44px;
   font-weight: 900;
-  font-size: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  line-height: 1;
+  color: var(--laranja);
+  -webkit-text-stroke: 1.5px var(--texto);
+  paint-order: stroke fill;
 }
 
 .passos p {
-  padding-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-/* 5. Chamada final: cartão amarelo */
+/* 5. Faixa final amarela com botão laranja */
 .chamada-final {
-  padding: 40px var(--espaco) 56px;
-}
-
-.chamada-final__caixa {
-  max-width: 1000px;
-  margin: 0 auto;
   background: var(--amarelo);
-  border: 2.5px solid var(--texto);
-  border-radius: var(--raio-grande);
-  padding: 48px 28px;
+  border-top: 2.5px solid var(--texto);
+  padding: 72px var(--espaco);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 32px;
   text-align: center;
-  box-shadow: 0 10px 0 var(--texto);
 }
 
 .chamada-final h2 {
   margin-bottom: 0;
 }
 
-/* Rodapé em verde */
+.chamada-final .botao {
+  background: var(--laranja);
+}
+
+/* Rodapé */
 .rodape {
   padding: 36px var(--espaco) 44px;
-  background: var(--verde);
-  color: var(--creme);
+  background: var(--creme);
+  color: var(--texto);
   font-size: 14px;
   display: grid;
   gap: 12px;
-  border-top: 6px solid var(--laranja);
+  border-top: 4px solid var(--verde);
 }
 
 .rodape strong {
-  color: var(--amarelo);
+  color: var(--verde);
 }
 
 .rodape__copy {
-  opacity: 0.85;
+  opacity: 0.8;
   margin-top: 4px;
 }
 
 /* Telas maiores */
 @media (min-width: 600px) {
-  .lista-categorias {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .passos {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .passos li {
-    flex-direction: column;
-    gap: 14px;
-    padding: 24px;
-  }
-
-  .passos p {
-    padding-top: 0;
+    gap: 32px;
   }
 }
 
@@ -411,39 +351,33 @@ code {
   }
 
   .cabecalho {
-    padding: 12px 40px;
+    padding: 14px 40px;
   }
 
-  .marca img {
-    height: 76px;
+  .marca {
+    font-size: 22px;
   }
 
   .hero {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 56px;
-    padding: 80px 40px 96px;
+    gap: 48px;
+    padding: 88px 40px 104px;
   }
 
   .hero__texto {
     flex: 1 1 0;
-    max-width: 560px;
+    max-width: 620px;
   }
 
-  .hero__painel {
+  .hero__simbolo {
     flex: 0 0 auto;
-    width: 360px;
-    min-height: 360px;
-    padding: 40px;
-  }
-
-  .hero__painel img {
-    max-width: 280px;
+    max-width: 340px;
   }
 
   .hero__descricao {
-    font-size: 19px;
+    font-size: 21px;
   }
 
   .botao--principal {
@@ -451,15 +385,11 @@ code {
   }
 
   .secao {
-    padding: 72px 40px;
+    padding: 96px 40px;
   }
 
   .chamada-final {
-    padding: 56px 40px 72px;
-  }
-
-  .chamada-final__caixa {
-    padding: 64px 40px;
+    padding: 88px 40px;
   }
 
   .rodape {
@@ -468,13 +398,8 @@ code {
 }
 
 @media (min-width: 1100px) {
-  .hero__painel {
-    width: 420px;
-    min-height: 420px;
-  }
-
-  .hero__painel img {
-    max-width: 320px;
+  .hero__simbolo {
+    max-width: 440px;
   }
 }
 
@@ -483,8 +408,7 @@ code {
     scroll-behavior: auto;
   }
 
-  .botao,
-  .categoria {
+  .botao {
     transition: none;
   }
 }

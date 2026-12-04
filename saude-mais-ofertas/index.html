@@ -16,84 +16,62 @@
     Prévia: o convite do grupo ainda não foi configurado. Preencha em <code>js/config.js</code>.
   </div>
 
-  <!-- 1. Cabeçalho compacto com a logo original -->
+  <!-- 1. Cabeçalho fino, só tipografia -->
   <header class="cabecalho">
     <a href="#inicio" class="marca" aria-label="Saúde + Ofertas, início">
-      <img src="assets/logo-original.webp" alt="Saúde + Ofertas" width="700" height="446">
+      Saúde <span class="marca__mais" aria-hidden="true">+</span> Ofertas
     </a>
     <a href="#" class="botao botao--compacto" data-convite>Entrar no grupo</a>
   </header>
 
   <main id="inicio">
 
-    <!-- 2. Primeira seção: chamada, descrição, botão e símbolo -->
+    <!-- 2. Primeira tela: campanha de ofertas -->
     <section class="hero" aria-labelledby="titulo-principal">
       <div class="hero__texto">
-        <p class="selo">Grupo no WhatsApp</p>
-        <h1 id="titulo-principal"><span class="destaque">Ofertas</span> de saúde, beleza e bem-estar no seu WhatsApp.</h1>
-        <p class="hero__descricao">Acompanhe nossa seleção de produtos e aproveite os descontos que fizerem sentido pra você.</p>
+        <h1 id="titulo-principal"><span class="destaque">Ofertas</span> que valem a pena.</h1>
+        <p class="hero__descricao">Achados de saúde, beleza e bem-estar direto no seu WhatsApp.</p>
         <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
       </div>
 
-      <!-- Símbolo: quando o arquivo 3D for fornecido, troque o src para assets/simbolo-3d.webp -->
-      <div class="hero__painel" aria-hidden="true">
+      <!-- Símbolo da marca: quando o arquivo 3D for fornecido, troque o src para assets/simbolo-3d.webp -->
+      <div class="hero__simbolo" aria-hidden="true">
         <img src="assets/simbolo.webp" alt="" width="445" height="464">
       </div>
     </section>
 
-    <!-- 3. O que você encontra no grupo -->
-    <section class="secao categorias" aria-labelledby="titulo-categorias">
-      <h2 id="titulo-categorias">O que você encontra no grupo</h2>
-      <ul class="lista-categorias">
-        <li class="categoria">
-          <span class="categoria__icone" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.4 3-3.2 3-5.5A5.5 5.5 0 0 0 12 6a5.5 5.5 0 0 0-10 2.5C2 14 7 18 12 21c1.1-.7 2.2-1.5 3.2-2.4"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg>
-          </span>
-          <h3>Saúde</h3>
-          <p>Termômetros, medidores de pressão, vitaminas e itens para o dia a dia.</p>
-        </li>
-        <li class="categoria">
-          <span class="categoria__icone" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
-          </span>
-          <h3>Beleza</h3>
-          <p>Protetores solares, cuidados com a pele, cabelo e maquiagem.</p>
-        </li>
-        <li class="categoria">
-          <span class="categoria__icone" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c3-4 6-7 10-9"/></svg>
-          </span>
-          <h3>Bem-estar</h3>
-          <p>Chás, travesseiros, itens para o sono, yoga e rotina de exercícios.</p>
-        </li>
+    <!-- Faixa leve com as categorias -->
+    <nav class="faixa" aria-label="Categorias do grupo">
+      <ul class="faixa__lista">
+        <li>Saúde</li>
+        <li>Beleza</li>
+        <li>Bem-estar</li>
       </ul>
-    </section>
+    </nav>
 
-    <!-- 4. Como funciona -->
+    <!-- 3. Como funciona: três passos curtos -->
     <section class="secao como-funciona" aria-labelledby="titulo-como-funciona">
       <h2 id="titulo-como-funciona">Como funciona</h2>
       <ol class="passos">
         <li>
           <span class="passo__numero" aria-hidden="true">1</span>
-          <p>Entre no grupo pelo botão e receba as ofertas no WhatsApp.</p>
+          <p>Entre no grupo pelo botão.</p>
         </li>
         <li>
           <span class="passo__numero" aria-hidden="true">2</span>
-          <p>Acompanhe as ofertas que aparecem no grupo.</p>
+          <p>Acompanhe as ofertas que aparecem por lá.</p>
         </li>
         <li>
           <span class="passo__numero" aria-hidden="true">3</span>
-          <p>Confira os detalhes e o preço atual diretamente na loja.</p>
+          <p>Confira os detalhes e o preço atual na loja.</p>
         </li>
       </ol>
     </section>
 
-    <!-- 5. Botão final -->
-    <section class="secao chamada-final" aria-labelledby="titulo-final">
-      <div class="chamada-final__caixa">
-        <h2 id="titulo-final">Quer ver as ofertas de hoje?</h2>
-        <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
-      </div>
+    <!-- 4. Faixa final amarela com o botão de entrada -->
+    <section class="chamada-final" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">Quer ver as ofertas de hoje?</h2>
+      <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
     </section>
 
   </main>
