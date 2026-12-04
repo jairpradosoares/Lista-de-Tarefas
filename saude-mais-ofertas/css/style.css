@@ -165,6 +165,16 @@ a:focus-visible,
   color: var(--texto);
 }
 
+/* Símbolo grande da marca na primeira tela */
+.hero__simbolo {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+  align-self: center;
+}
+
 /* Vitrine: um bloco grande e dois menores */
 .vitrine {
   display: grid;
@@ -199,6 +209,7 @@ a:focus-visible,
 /* Nome da categoria com destaque amarelo atrás */
 .bloco__nome {
   align-self: flex-start;
+  white-space: nowrap;
   background: var(--amarelo);
   color: var(--texto);
   font-weight: 800;
@@ -371,9 +382,19 @@ a:focus-visible,
     font-size: clamp(44px, 5vw, 64px);
   }
 
+  .hero__simbolo {
+    flex: 0 0 auto;
+    width: 400px;
+    max-width: 400px;
+  }
+
+  .hero {
+    flex-wrap: wrap;
+  }
+
   .vitrine {
-    flex: 1 1 0;
-    max-width: 520px;
+    flex: 0 0 100%;
+    max-width: none;
   }
 
   .botao--principal {
