@@ -1,7 +1,7 @@
 /* Saúde + Oferta — e-commerce moderno: cantos suaves, bordas finas, espaço entre elementos */
 
 :root {
-  --laranja: #F46A2A;
+  --laranja: #F24A04;
   --amarelo: #FFD34D;
   --verde: #23523D;
   --creme: #FFF8ED;
@@ -170,8 +170,6 @@ a:focus-visible,
   width: 100%;
   max-width: 340px;
   height: auto;
-  border-radius: var(--raio-grande);
-  box-shadow: var(--sombra);
   align-self: center;
 }
 
