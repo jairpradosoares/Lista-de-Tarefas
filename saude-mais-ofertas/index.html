@@ -1,96 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Saúde + Oferta | Ofertas de saúde, beleza e bem-estar no WhatsApp</title>
-  <meta name="description" content="Acompanhe nossa seleção de produtos e aproveite os descontos que fizerem sentido pra você. Grupo de WhatsApp com ofertas de saúde, beleza e bem-estar.">
-  <meta name="theme-color" content="#F24A04">
-  <link rel="icon" href="assets/simbolo.webp" type="image/webp">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F24A04">
+<meta name="description" content="Os achados do Saúde + Oferta direto no seu WhatsApp.">
+<title>Saúde + Oferta</title>
+<link rel="icon" href="assets/simbolo-transparente.webp" type="image/webp">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Aviso de prévia: aparece só enquanto o convite não estiver configurado em js/config.js -->
-  <div class="aviso-convite" id="aviso-convite" role="status" hidden>
-    Prévia: o convite do grupo ainda não foi configurado. Preencha em <code>js/config.js</code>.
-  </div>
+<!-- Aviso de prévia: aparece só enquanto o convite não estiver configurado em js/config.js -->
+<div class="aviso-convite" id="aviso-convite" role="status" hidden>
+  Prévia: o convite do grupo ainda não foi configurado. Preencha em <code>js/config.js</code>.
+</div>
 
-  <!-- Cabeçalho: só tipografia -->
-  <header class="cabecalho">
-    <a href="#inicio" class="marca" aria-label="Saúde + Oferta, início">
-      Saúde <span class="marca__mais" aria-hidden="true">+</span> Oferta
-    </a>
-  </header>
+<div class="top">
+<header><div class="wrap"><span class="brand">Saúde <b>+</b> Oferta</span><a class="header-link" href="#como-funciona">Como funciona</a></div></header>
+<main>
+<section class="hero wrap" aria-labelledby="chamada">
+<div>
+<h1 id="chamada">O próximo achado <span>é seu.</span></h1>
+<p class="lead">Entre no Saúde + Oferta e acompanhe nossa seleção de ofertas direto no WhatsApp.</p>
+<a class="cta" href="#" data-convite>Entrar no grupo do WhatsApp</a>
+</div>
+<div class="art" aria-hidden="true">
+<img class="art__simbolo" src="assets/simbolo-transparente.webp" alt="" width="800" height="812">
+</div>
+</section>
+</main>
+</div>
+<section class="wrap how" id="como-funciona" aria-labelledby="passos">
+<h2 id="passos">Como funciona</h2>
+<ol>
+<li>Entre no grupo pelo WhatsApp.</li>
+<li>Acompanhe os achados que a gente compartilha.</li>
+<li>Confira o preço e as condições na loja.</li>
+</ol>
+</section>
+<footer><div class="wrap">Alguns links são de afiliado e podem gerar comissão.</div></footer>
 
-  <main id="inicio">
-
-    <!-- Primeira tela: chamada e vitrine -->
-    <section class="hero" aria-labelledby="titulo-principal">
-      <div class="hero__texto">
-        <h1 id="titulo-principal">Ofertas que valem a pena.</h1>
-        <p class="hero__descricao">Achados de saúde, beleza e bem-estar direto no seu WhatsApp.</p>
-        <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
-      </div>
-
-      <!-- Símbolo da marca em destaque -->
-      <img class="hero__simbolo" src="assets/simbolo-transparente.webp" alt="Símbolo da marca Saúde + Oferta" width="800" height="812">
-
-      <!-- Vitrine: quando as fotos chegarem, troque cada bloco__foto por uma imagem por categoria -->
-      <div class="vitrine" aria-label="Categorias do grupo">
-        <a href="#" class="bloco bloco--grande" data-convite>
-          <span class="bloco__nome">Saúde</span>
-          <span class="bloco__exemplos">Termômetros, vitaminas e medidores de pressão.</span>
-        </a>
-        <a href="#" class="bloco" data-convite>
-          <span class="bloco__nome">Beleza</span>
-          <span class="bloco__exemplos">Protetor solar e cuidados com a pele.</span>
-        </a>
-        <a href="#" class="bloco" data-convite>
-          <span class="bloco__nome">Bem-estar</span>
-          <span class="bloco__exemplos">Chás, travesseiros e itens de yoga.</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Como funciona: bloco branco com divisórias finas -->
-    <section class="secao como-funciona" aria-labelledby="titulo-como-funciona">
-      <h2 id="titulo-como-funciona">Como funciona</h2>
-      <ol class="passos">
-        <li>
-          <span class="passo__numero" aria-hidden="true">1</span>
-          <p>Entre no grupo pelo botão.</p>
-        </li>
-        <li>
-          <span class="passo__numero" aria-hidden="true">2</span>
-          <p>Acompanhe as ofertas que aparecem por lá.</p>
-        </li>
-        <li>
-          <span class="passo__numero" aria-hidden="true">3</span>
-          <p>Confira os detalhes e o preço atual na loja.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Botão de entrada -->
-    <section class="chamada-final" aria-labelledby="titulo-final">
-      <h2 id="titulo-final">Quer acompanhar as ofertas?</h2>
-      <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
-    </section>
-
-  </main>
-
-  <!-- Rodapé com nota sobre links de afiliado -->
-  <footer class="rodape">
-    <p class="rodape__marca">Saúde <span class="marca__mais" aria-hidden="true">+</span> Oferta</p>
-    <p>
-      <strong>Sobre os links:</strong> alguns links do grupo são de afiliado. Se você comprar por eles, o Saúde + Oferta pode receber uma comissão, sem custo extra para você. Preços e condições são confirmados na loja no momento da compra.
-    </p>
-    <p>As informações são de divulgação e não substituem a orientação de um profissional de saúde.</p>
-    <p class="rodape__copy">&copy; 2026 Saúde + Oferta</p>
-  </footer>
-
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
