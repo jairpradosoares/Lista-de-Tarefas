@@ -1,0 +1,378 @@
+/* Saúde + Ofertas — paleta: verde-escuro #173C2E, laranja #FF8B4D, creme #FFF9EE */
+
+:root {
+  --verde: #173C2E;
+  --verde-claro: #21523F;
+  --laranja: #FF8B4D;
+  --creme: #FFF9EE;
+  --branco-quente: #FFFFFF;
+  --texto: #173C2E;
+  --texto-suave: #3F5D51;
+  --raio: 14px;
+  --espaco: clamp(16px, 4vw, 32px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--texto);
+  background: var(--creme);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+code {
+  font-size: 0.9em;
+  background: rgba(0, 0, 0, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Botões: área de toque com pelo menos 48px */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--laranja);
+  color: var(--verde);
+  font-weight: 800;
+  font-size: 17px;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.botao:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.botao:focus-visible,
+.marca:focus-visible {
+  outline: 3px solid var(--creme);
+  outline-offset: 3px;
+}
+
+.botao[aria-disabled="true"] {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.botao--principal {
+  width: 100%;
+  max-width: 360px;
+}
+
+.botao--compacto {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+/* Aviso de prévia (convite não configurado) */
+.aviso-convite {
+  background: #FFE3CF;
+  color: var(--verde);
+  font-size: 14px;
+  padding: 10px var(--espaco);
+  text-align: center;
+  border-bottom: 2px solid var(--laranja);
+}
+
+.aviso-convite[hidden] {
+  display: none;
+}
+
+/* 1. Cabeçalho compacto */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px var(--espaco);
+  background: var(--verde);
+}
+
+.marca img {
+  height: 26px;
+  width: auto;
+}
+
+/* 2. Primeira seção (hero) */
+.hero {
+  background: var(--verde);
+  color: var(--creme);
+  padding: 40px var(--espaco) 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero__texto {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 7vw, 46px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--creme);
+}
+
+.hero__descricao {
+  font-size: 18px;
+  color: #E9E3D3;
+  max-width: 46ch;
+}
+
+.hero__imagem {
+  width: 100%;
+  max-width: 240px;
+}
+
+.hero__imagem img {
+  width: 100%;
+  height: auto;
+}
+
+/* 3. Categorias */
+.secao {
+  padding: 48px var(--espaco);
+}
+
+.secao h2,
+.chamada-final h2 {
+  font-size: clamp(24px, 5.5vw, 32px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--verde);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.lista-categorias {
+  display: grid;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+.categoria {
+  background: var(--branco-quente);
+  border-radius: var(--raio);
+  padding: 22px 22px 24px;
+  border-top: 6px solid var(--laranja);
+  box-shadow: 0 2px 10px rgba(23, 60, 46, 0.08);
+}
+
+.categoria h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--verde);
+  margin-bottom: 6px;
+}
+
+.categoria p {
+  color: var(--texto-suave);
+  font-size: 16px;
+}
+
+/* 4. Como funciona */
+.como-funciona {
+  background: #F5EBD9;
+}
+
+.passos {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.passos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--branco-quente);
+  border-radius: var(--raio);
+  padding: 16px 18px;
+  color: var(--texto);
+}
+
+.passo__numero {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--creme);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 5. Chamada final */
+.chamada-final {
+  background: var(--verde);
+  color: var(--creme);
+  padding: 48px var(--espaco);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.chamada-final h2 {
+  color: var(--creme);
+  margin-bottom: 0;
+}
+
+/* Rodapé */
+.rodape {
+  padding: 32px var(--espaco) 40px;
+  background: #102A21;
+  color: #D9D3C3;
+  font-size: 14px;
+  display: grid;
+  gap: 12px;
+  max-width: none;
+}
+
+.rodape strong {
+  color: var(--creme);
+}
+
+.rodape__copy {
+  color: #A9B8B0;
+  margin-top: 4px;
+}
+
+/* Telas maiores */
+@media (min-width: 600px) {
+  .lista-categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
+
+  .cabecalho {
+    padding: 14px 40px;
+  }
+
+  .marca img {
+    height: 30px;
+  }
+
+  .hero {
+    flex-direction: row;
+    justify-content: center;
+    gap: 56px;
+    padding: 72px 40px 80px;
+    text-align: left;
+  }
+
+  .hero__texto {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 480px;
+    flex: 1 1 0;
+  }
+
+  .hero__imagem {
+    flex: 0 0 auto;
+    max-width: 340px;
+  }
+
+  .hero__descricao {
+    font-size: 19px;
+  }
+
+  .botao--principal {
+    width: auto;
+  }
+
+  .secao {
+    padding: 64px 40px;
+  }
+
+  .chamada-final {
+    padding: 64px 40px;
+  }
+
+  .rodape {
+    padding: 40px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero {
+    padding: 88px 40px 96px;
+  }
+
+  .hero__imagem {
+    max-width: 400px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saúde + Ofertas | Ofertas de saúde, beleza e bem-estar no WhatsApp</title>
+  <meta name="description" content="Acompanhe nossa seleção de produtos e aproveite os descontos que fizerem sentido pra você. Grupo de WhatsApp com ofertas de saúde, beleza e bem-estar.">
+  <meta name="theme-color" content="#173C2E">
+  <link rel="icon" href="assets/simbolo.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Aviso de prévia: aparece só enquanto o convite não estiver configurado em js/config.js -->
+  <div class="aviso-convite" id="aviso-convite" role="status" hidden>
+    Prévia: o convite do grupo ainda não foi configurado. Preencha em <code>js/config.js</code>.
+  </div>
+
+  <!-- 1. Cabeçalho compacto -->
+  <header class="cabecalho">
+    <a href="#inicio" class="marca" aria-label="Saúde + Ofertas, início">
+      <img src="assets/logo-texto.webp" alt="Saúde + Ofertas" width="967" height="126">
+    </a>
+    <a href="#" class="botao botao--compacto" data-convite>Entrar no grupo</a>
+  </header>
+
+  <main id="inicio">
+
+    <!-- 2. Primeira seção: chamada, descrição, botão e símbolo 3D -->
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero__texto">
+        <h1 id="titulo-principal">Ofertas de saúde, beleza e bem-estar no seu WhatsApp.</h1>
+        <p class="hero__descricao">Acompanhe nossa seleção de produtos e aproveite os descontos que fizerem sentido pra você.</p>
+        <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
+      </div>
+
+      <!-- Símbolo 3D: quando o arquivo 3D for fornecido, troque o src para assets/simbolo-3d.webp -->
+      <div class="hero__imagem">
+        <img src="assets/simbolo.webp" alt="Símbolo da marca Saúde + Ofertas" width="445" height="464">
+      </div>
+    </section>
+
+    <!-- 3. O que você encontra no grupo -->
+    <section class="secao categorias" aria-labelledby="titulo-categorias">
+      <h2 id="titulo-categorias">O que você encontra no grupo</h2>
+      <ul class="lista-categorias">
+        <li class="categoria">
+          <h3>Saúde</h3>
+          <p>Termômetros, medidores de pressão, vitaminas e itens para o dia a dia.</p>
+        </li>
+        <li class="categoria">
+          <h3>Beleza</h3>
+          <p>Protetores solares, cuidados com a pele, cabelo e maquiagem.</p>
+        </li>
+        <li class="categoria">
+          <h3>Bem-estar</h3>
+          <p>Chás, travesseiros, itens para o sono, yoga e rotina de exercícios.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Como funciona -->
+    <section class="secao como-funciona" aria-labelledby="titulo-como-funciona">
+      <h2 id="titulo-como-funciona">Como funciona</h2>
+      <ol class="passos">
+        <li><span class="passo__numero" aria-hidden="true">1</span> Entre no grupo pelo botão e receba as ofertas no WhatsApp.</li>
+        <li><span class="passo__numero" aria-hidden="true">2</span> Acompanhe as ofertas que aparecem no grupo.</li>
+        <li><span class="passo__numero" aria-hidden="true">3</span> Confira os detalhes e o preço atual diretamente na loja.</li>
+      </ol>
+    </section>
+
+    <!-- 5. Botão final -->
+    <section class="chamada-final" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">Quer ver as ofertas de hoje?</h2>
+      <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
+    </section>
+
+  </main>
+
+  <!-- Rodapé com nota sobre links de afiliado -->
+  <footer class="rodape">
+    <p class="rodape__aviso">
+      <strong>Sobre os links:</strong> alguns links do grupo são de afiliado. Se você comprar por eles, o Saúde + Ofertas pode receber uma comissão, sem custo extra para você. Preços e condições são confirmados na loja no momento da compra.
+    </p>
+    <p class="rodape__aviso">As informações são de divulgação e não substituem a orientação de um profissional de saúde.</p>
+    <p class="rodape__copy">&copy; 2026 Saúde + Ofertas</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
