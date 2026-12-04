@@ -1,16 +1,12 @@
-/* Saúde + Ofertas — paleta: verde-escuro #173C2E, laranja #FF8B4D, creme #FFF9EE */
+/* Saúde + Ofertas — identidade: laranja principal, amarelo nas ofertas, verde em detalhes */
 
 :root {
-  --verde: #173C2E;
-  --verde-claro: #21523F;
-  --laranja: #FF8B4D;
-  --laranja-claro: #FFC2A0;
-  --amarelo: #FFD15C;
-  --amarelo-claro: #FFF0B8;
-  --creme: #FFF9EE;
-  --branco-quente: #FFFFFF;
-  --texto: #173C2E;
-  --texto-suave: #3F5D51;
+  --laranja: #F46A2A;      /* primeira tela, botões de entrada, marca */
+  --amarelo: #FFD34D;      /* etiquetas de oferta, símbolo de desconto, destaques */
+  --verde: #23523D;        /* ícones, bordas finas e detalhes de saúde */
+  --creme: #FFF8ED;        /* fundo das seções de leitura */
+  --texto: #102A21;        /* texto escuro: contraste alto em laranja, amarelo e creme */
+  --branco: #FFFFFF;
   --raio: 14px;
   --espaco: clamp(16px, 4vw, 32px);
 }
@@ -62,7 +58,7 @@ code {
   border-radius: 4px;
 }
 
-/* Botões: área de toque com pelo menos 48px */
+/* Botões de entrada: laranja com contorno escuro, legível sobre laranja, amarelo e creme */
 .botao {
   display: inline-flex;
   align-items: center;
@@ -71,25 +67,31 @@ code {
   padding: 14px 26px;
   border-radius: 999px;
   background: var(--laranja);
-  color: var(--verde);
+  color: var(--texto);
+  border: 3px solid var(--texto);
   font-weight: 800;
   font-size: 17px;
   text-align: center;
   text-decoration: none;
   line-height: 1.2;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 0 var(--texto);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .botao:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--texto);
+}
+
+.botao:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--texto);
 }
 
 .botao:focus-visible,
 .marca:focus-visible {
-  outline: 3px solid var(--creme);
+  outline: 3px solid var(--texto);
   outline-offset: 3px;
 }
 
@@ -105,27 +107,37 @@ code {
 
 .botao--compacto {
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 8px 16px;
   font-size: 15px;
-  box-shadow: none;
+  box-shadow: 0 4px 0 var(--texto);
   white-space: nowrap;
+}
+
+/* Destaque de oferta: etiqueta amarela com texto escuro */
+.destaque {
+  background: var(--amarelo);
+  color: var(--texto);
+  padding: 0 0.22em;
+  border-radius: 8px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 /* Aviso de prévia (convite não configurado) */
 .aviso-convite {
-  background: #FFE3CF;
-  color: var(--verde);
+  background: var(--amarelo);
+  color: var(--texto);
   font-size: 14px;
   padding: 10px var(--espaco);
   text-align: center;
-  border-bottom: 2px solid var(--laranja);
+  border-bottom: 3px solid var(--texto);
 }
 
 .aviso-convite[hidden] {
   display: none;
 }
 
-/* 1. Cabeçalho compacto */
+/* 1. Cabeçalho compacto em laranja */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -135,8 +147,8 @@ code {
   justify-content: space-between;
   gap: 12px;
   padding: 12px var(--espaco);
-  background: var(--verde);
-  border-bottom: 4px solid var(--amarelo);
+  background: var(--laranja);
+  border-bottom: 3px solid var(--verde);
 }
 
 .marca img {
@@ -144,10 +156,10 @@ code {
   width: auto;
 }
 
-/* 2. Primeira seção (hero) */
+/* 2. Primeira seção: laranja, com símbolo de desconto amarelo sobre disco verde */
 .hero {
-  background: var(--verde);
-  color: var(--creme);
+  background: var(--laranja);
+  color: var(--texto);
   padding: 40px var(--espaco) 56px;
   display: flex;
   flex-direction: column;
@@ -170,17 +182,14 @@ code {
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--creme);
+  color: var(--texto);
 }
 
 .hero__descricao {
   font-size: 18px;
-  color: #E9E3D3;
+  color: var(--texto);
   max-width: 46ch;
-}
-
-.hero h1 .destaque {
-  color: var(--amarelo);
+  font-weight: 500;
 }
 
 .hero__imagem {
@@ -189,14 +198,14 @@ code {
   max-width: 240px;
 }
 
-/* Círculos decorativos em laranja e amarelo atrás do símbolo */
+/* Disco verde pequeno atrás do símbolo: detalhe de saúde */
 .hero__imagem::before {
   content: "";
   position: absolute;
-  inset: -12% -12% -8% 8%;
+  inset: 6% 6% 6% 6%;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--amarelo) 0%, var(--laranja) 62%, transparent 72%);
-  opacity: 0.55;
+  background: var(--verde);
+  border: 3px solid var(--texto);
   z-index: 0;
 }
 
@@ -205,12 +214,7 @@ code {
   z-index: 1;
 }
 
-.hero__imagem img {
-  width: 100%;
-  height: auto;
-}
-
-/* 3. Categorias */
+/* 3. Categorias em creme */
 .secao {
   padding: 48px var(--espaco);
 }
@@ -220,7 +224,7 @@ code {
   font-size: clamp(24px, 5.5vw, 32px);
   line-height: 1.2;
   font-weight: 800;
-  color: var(--verde);
+  color: var(--texto);
   margin-bottom: 24px;
   text-align: center;
 }
@@ -234,48 +238,34 @@ code {
 }
 
 .categoria {
+  background: var(--branco);
   border-radius: var(--raio);
   padding: 22px 22px 24px;
-  border: 3px solid var(--verde);
-  box-shadow: 6px 6px 0 var(--verde);
+  border: 2px solid var(--verde);
+  border-top: 8px solid var(--laranja);
 }
 
+/* Etiqueta amarela de oferta com texto escuro */
 .categoria h3 {
   display: inline-block;
   font-size: 20px;
   font-weight: 800;
-  color: var(--verde);
-  background: var(--branco-quente);
+  color: var(--texto);
+  background: var(--amarelo);
   border-radius: 999px;
   padding: 2px 14px;
   margin-bottom: 10px;
 }
 
 .categoria p {
-  color: var(--verde);
+  color: var(--texto);
   font-size: 16px;
-}
-
-.categoria--laranja {
-  background: var(--laranja);
-}
-
-.categoria--amarelo {
-  background: var(--amarelo);
-}
-
-.categoria--verde {
-  background: #CFE8D6;
-}
-
-.categoria--verde h3 {
-  background: var(--verde);
-  color: var(--creme);
 }
 
 /* 4. Como funciona */
 .como-funciona {
-  background: var(--amarelo-claro);
+  background: var(--creme);
+  border-top: 2px solid var(--verde);
 }
 
 .passos {
@@ -289,9 +279,9 @@ code {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  background: var(--branco-quente);
+  background: var(--branco);
   border-radius: var(--raio);
-  border-left: 6px solid var(--laranja);
+  border: 2px solid var(--verde);
   padding: 16px 18px;
   color: var(--texto);
 }
@@ -302,59 +292,49 @@ code {
   height: 34px;
   border-radius: 50%;
   background: var(--laranja);
-  color: var(--verde);
+  color: var(--texto);
+  border: 2px solid var(--texto);
   font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* 5. Chamada final */
+/* 5. Chamada final em amarelo, com botão laranja */
 .chamada-final {
-  background: var(--verde);
-  color: var(--creme);
+  background: var(--amarelo);
+  color: var(--texto);
   padding: 48px var(--espaco);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
   text-align: center;
+  border-top: 3px solid var(--texto);
 }
 
 .chamada-final h2 {
-  color: var(--creme);
   margin-bottom: 0;
 }
 
-.chamada-final h2 span {
-  color: var(--amarelo);
-}
-
-.chamada-final .botao {
-  box-shadow: 0 6px 0 var(--amarelo);
-}
-
-/* Rodapé */
+/* Rodapé em verde: detalhe de saúde */
 .rodape {
   padding: 32px var(--espaco) 40px;
-  background: #102A21;
-  color: #D9D3C3;
+  background: var(--verde);
+  color: var(--creme);
   font-size: 14px;
   display: grid;
   gap: 12px;
-  max-width: none;
+  border-top: 6px solid var(--laranja);
 }
 
 .rodape strong {
   color: var(--amarelo);
 }
 
-.rodape {
-  border-top: 6px solid var(--laranja);
-}
-
 .rodape__copy {
-  color: #A9B8B0;
+  color: var(--creme);
+  opacity: 0.85;
   margin-top: 4px;
 }
 
