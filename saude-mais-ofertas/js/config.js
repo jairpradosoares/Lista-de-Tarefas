@@ -5,5 +5,5 @@
  */
 window.SAUDE_OFERTAS_CONFIG = {
   // Ex.: "https://chat.whatsapp.com/XXXXXXXXXXXXXXXXXXXX"
-  convite: ""
+  convite: "https://chat.whatsapp.com/FyaIMmqyQ5zDrZXAwqBTmb?s=cl&p=i&iam=2"
 };
