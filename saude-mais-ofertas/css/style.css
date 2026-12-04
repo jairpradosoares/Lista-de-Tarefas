@@ -1,4 +1,4 @@
-/* Saúde + Ofertas — campanha de ofertas: laranja dominante, amarelo nos destaques, verde em detalhes */
+/* Saúde + Ofertas — vitrine de campanha: laranja dominante, faixas amarelas, verde em detalhes */
 
 :root {
   --laranja: #F46A2A;
@@ -25,15 +25,9 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--texto);
   background: var(--creme);
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 h1,
@@ -45,7 +39,6 @@ ul {
   padding: 0;
 }
 
-ul,
 ol {
   list-style: none;
 }
@@ -62,34 +55,33 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 58px;
-  padding: 14px 30px;
-  border-radius: 999px;
-  background: var(--amarelo);
-  color: var(--texto);
+  min-height: 56px;
+  padding: 12px 28px;
+  border-radius: 6px;
   border: 2.5px solid var(--texto);
   font-weight: 800;
   font-size: 17px;
   text-align: center;
   text-decoration: none;
   line-height: 1.2;
+  color: var(--texto);
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 6px 0 var(--texto);
+  box-shadow: 4px 4px 0 var(--texto);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .botao:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 0 var(--texto);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--texto);
 }
 
 .botao:active {
-  transform: translateY(4px);
-  box-shadow: 0 2px 0 var(--texto);
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--texto);
 }
 
 .botao:focus-visible,
-.marca:focus-visible {
+a:focus-visible {
   outline: 3px solid var(--texto);
   outline-offset: 3px;
 }
@@ -100,27 +92,13 @@ code {
 }
 
 .botao--principal {
+  background: var(--amarelo);
   width: 100%;
   max-width: 380px;
 }
 
-/* Botão pequeno do cabeçalho */
-.botao--compacto {
-  min-height: 38px;
-  padding: 6px 16px;
-  font-size: 14px;
-  box-shadow: 0 3px 0 var(--texto);
-  white-space: nowrap;
-}
-
-/* Destaque: etiqueta amarela com texto escuro */
-.destaque {
-  background: var(--amarelo);
-  color: var(--texto);
-  padding: 0 0.18em;
-  border-radius: 10px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+.botao--laranja {
+  background: var(--laranja);
 }
 
 /* Aviso de prévia (convite não configurado) */
@@ -136,22 +114,18 @@ code {
   display: none;
 }
 
-/* 1. Cabeçalho fino: nome em tipografia grossa, + em amarelo */
-.cabecalho {
+/* 1. Barra compacta */
+.barra {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px var(--espaco);
   background: var(--laranja);
+  padding: 12px var(--espaco);
   border-bottom: 2px solid var(--texto);
 }
 
 .marca {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--texto);
@@ -165,30 +139,27 @@ code {
   paint-order: stroke fill;
 }
 
-/* 2. Primeira tela: laranja dominante, símbolo como peça principal */
+/* 2. Primeira tela */
 .hero {
   background: var(--laranja);
-  color: var(--texto);
-  padding: 44px var(--espaco) 56px;
+  padding: 36px var(--espaco) 48px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 40px;
+  gap: 36px;
 }
 
 .hero__texto {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
-  width: 100%;
+  gap: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(40px, 11vw, 68px);
-  line-height: 1.02;
+  font-size: clamp(38px, 10.5vw, 66px);
+  line-height: 1;
   font-weight: 900;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--texto);
 }
 
@@ -198,56 +169,109 @@ code {
   max-width: 34ch;
 }
 
-/* Símbolo sem caixa, com espaço ao redor */
-.hero__simbolo {
-  width: 100%;
-  max-width: 200px;
-  padding: 0;
+/* Vitrine: um bloco grande e dois menores */
+.vitrine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
 }
 
-.hero__simbolo img {
-  width: 100%;
-  height: auto;
-}
-
-/* 3. Faixa leve com categorias */
-.faixa {
-  background: var(--branco);
-  border-top: 2px solid var(--texto);
-  border-bottom: 2px solid var(--texto);
-}
-
-.faixa__lista {
+.bloco {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  background: var(--creme);
+  border: 2.5px solid var(--texto);
+  color: var(--texto);
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--texto);
+}
+
+.bloco--grande {
+  grid-column: 1 / -1;
+}
+
+.bloco__foto {
+  position: relative;
+  flex: 1;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 10px 22px;
-  padding: 18px var(--espaco);
+  background:
+    linear-gradient(135deg, var(--creme) 0 60%, var(--amarelo) 60% 100%);
+  border-bottom: 2.5px solid var(--texto);
+}
+
+.bloco__aviso {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--verde);
+  border: 2px dashed var(--verde);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--creme);
+}
+
+/* Faixa com nome da categoria: legível e com recorte diagonal */
+.bloco__nome {
+  position: relative;
+  display: block;
+  background: var(--amarelo);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  padding: 10px 14px 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 92% 100%, 0 100%);
+}
+
+.bloco--grande .bloco__nome {
+  font-size: 24px;
+  padding: 14px 18px 16px;
+}
+
+.bloco--grande .bloco__foto {
+  min-height: 240px;
+}
+
+/* 3. Faixa amarela com recorte diagonal */
+.faixa {
+  display: flex;
+  gap: 28px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--amarelo);
+  border-top: 2.5px solid var(--texto);
+  border-bottom: 2.5px solid var(--texto);
+  padding: 12px 0;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  margin-bottom: -20px;
 }
 
-.faixa__lista li {
+.faixa span {
   position: relative;
-  padding-left: 18px;
-  color: var(--verde);
+  padding-left: 22px;
 }
 
-.faixa__lista li::before {
+.faixa span::before {
   content: "";
   position: absolute;
   left: 0;
   top: 50%;
-  width: 8px;
-  height: 8px;
-  margin-top: -4px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
   border-radius: 50%;
-  background: var(--laranja);
+  background: var(--verde);
 }
 
-/* 4. Como funciona: uma seção, três passos curtos */
+/* 4. Como funciona */
 .secao {
   padding: 72px var(--espaco);
 }
@@ -255,11 +279,11 @@ code {
 .secao h2,
 .chamada-final h2 {
   font-size: clamp(28px, 7vw, 40px);
-  line-height: 1.1;
+  line-height: 1.05;
   font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   color: var(--texto);
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .como-funciona {
@@ -268,58 +292,58 @@ code {
 
 .passos {
   display: grid;
-  gap: 28px;
+  gap: 20px;
   max-width: 1000px;
   margin: 0 auto;
-  grid-template-columns: 1fr;
 }
 
 .passos li {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding-top: 18px;
-  border-top: 3px solid var(--verde);
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--branco);
+  border: 2px solid var(--texto);
+  box-shadow: 4px 4px 0 var(--texto);
 }
 
 .passo__numero {
-  font-size: 44px;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--verde);
+  color: var(--creme);
   font-weight: 900;
-  line-height: 1;
-  color: var(--laranja);
-  -webkit-text-stroke: 1.5px var(--texto);
-  paint-order: stroke fill;
+  font-size: 18px;
+  border-radius: 50%;
 }
 
 .passos p {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
 }
 
-/* 5. Faixa final amarela com botão laranja */
+/* 5. Faixa final amarela */
 .chamada-final {
   background: var(--amarelo);
   border-top: 2.5px solid var(--texto);
-  padding: 72px var(--espaco);
+  padding: 64px var(--espaco);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  text-align: center;
+  align-items: flex-start;
+  gap: 28px;
 }
 
 .chamada-final h2 {
   margin-bottom: 0;
 }
 
-.chamada-final .botao {
-  background: var(--laranja);
-}
-
 /* Rodapé */
 .rodape {
-  padding: 36px var(--espaco) 44px;
+  padding: 32px var(--espaco) 40px;
   background: var(--creme);
   color: var(--texto);
   font-size: 14px;
@@ -341,7 +365,11 @@ code {
 @media (min-width: 600px) {
   .passos {
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+  }
+
+  .passos li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -350,34 +378,33 @@ code {
     font-size: 18px;
   }
 
-  .cabecalho {
+  .barra {
     padding: 14px 40px;
   }
 
   .marca {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .hero {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-    padding: 88px 40px 104px;
+    gap: 56px;
+    padding: 72px 40px 88px;
   }
 
   .hero__texto {
     flex: 1 1 0;
-    max-width: 620px;
   }
 
-  .hero__simbolo {
-    flex: 0 0 auto;
-    max-width: 340px;
+  .hero h1 {
+    font-size: clamp(48px, 5.6vw, 72px);
   }
 
-  .hero__descricao {
-    font-size: 21px;
+  .vitrine {
+    flex: 1 1 0;
+    max-width: 520px;
+    grid-template-columns: 1fr 1fr;
   }
 
   .botao--principal {
@@ -385,21 +412,15 @@ code {
   }
 
   .secao {
-    padding: 96px 40px;
+    padding: 88px 40px;
   }
 
   .chamada-final {
-    padding: 88px 40px;
+    padding: 80px 40px;
   }
 
   .rodape {
     padding: 40px;
-  }
-}
-
-@media (min-width: 1100px) {
-  .hero__simbolo {
-    max-width: 440px;
   }
 }
 

@@ -16,40 +16,55 @@
     Prévia: o convite do grupo ainda não foi configurado. Preencha em <code>js/config.js</code>.
   </div>
 
-  <!-- 1. Cabeçalho fino, só tipografia -->
-  <header class="cabecalho">
+  <!-- 1. Barra compacta com o nome em texto -->
+  <header class="barra">
     <a href="#inicio" class="marca" aria-label="Saúde + Ofertas, início">
       Saúde <span class="marca__mais" aria-hidden="true">+</span> Ofertas
     </a>
-    <a href="#" class="botao botao--compacto" data-convite>Entrar no grupo</a>
   </header>
 
   <main id="inicio">
 
-    <!-- 2. Primeira tela: campanha de ofertas -->
+    <!-- 2. Primeira tela: texto à esquerda, vitrine à direita -->
     <section class="hero" aria-labelledby="titulo-principal">
       <div class="hero__texto">
-        <h1 id="titulo-principal"><span class="destaque">Ofertas</span> que valem a pena.</h1>
-        <p class="hero__descricao">Achados de saúde, beleza e bem-estar direto no seu WhatsApp.</p>
+        <h1 id="titulo-principal">O próximo achado pode ser seu.</h1>
+        <p class="hero__descricao">Ofertas de saúde, beleza e bem-estar direto no seu WhatsApp.</p>
         <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
       </div>
 
-      <!-- Símbolo da marca: quando o arquivo 3D for fornecido, troque o src para assets/simbolo-3d.webp -->
-      <div class="hero__simbolo" aria-hidden="true">
-        <img src="assets/simbolo.webp" alt="" width="445" height="464">
+      <!-- Vitrine: blocos de categorias. Troque cada bloco__foto pelo produto recortado quando as imagens chegarem. -->
+      <div class="vitrine" aria-label="Categorias do grupo">
+        <a href="#" class="bloco bloco--grande" data-convite>
+          <div class="bloco__foto" role="img" aria-label="Espaço para foto de produto de Saúde">
+            <!-- Imagem esperada: assets/produto-saude.webp (fundo creme ou amarelo, recorte sem sombra) -->
+            <span class="bloco__aviso">Foto de Saúde</span>
+          </div>
+          <span class="bloco__nome">Saúde</span>
+        </a>
+        <a href="#" class="bloco" data-convite>
+          <div class="bloco__foto" role="img" aria-label="Espaço para foto de produto de Beleza">
+            <!-- Imagem esperada: assets/produto-beleza.webp -->
+            <span class="bloco__aviso">Foto de Beleza</span>
+          </div>
+          <span class="bloco__nome">Beleza</span>
+        </a>
+        <a href="#" class="bloco" data-convite>
+          <div class="bloco__foto" role="img" aria-label="Espaço para foto de produto de Bem-estar">
+            <!-- Imagem esperada: assets/produto-bem-estar.webp -->
+            <span class="bloco__aviso">Foto de Bem-estar</span>
+          </div>
+          <span class="bloco__nome">Bem-estar</span>
+        </a>
       </div>
     </section>
 
-    <!-- Faixa leve com as categorias -->
-    <nav class="faixa" aria-label="Categorias do grupo">
-      <ul class="faixa__lista">
-        <li>Saúde</li>
-        <li>Beleza</li>
-        <li>Bem-estar</li>
-      </ul>
-    </nav>
+    <!-- Faixa amarela com recorte diagonal -->
+    <div class="faixa" aria-hidden="true">
+      <span>Saúde</span><span>Beleza</span><span>Bem-estar</span><span>Saúde</span><span>Beleza</span><span>Bem-estar</span>
+    </div>
 
-    <!-- 3. Como funciona: três passos curtos -->
+    <!-- 3. Como funciona: bloco curto -->
     <section class="secao como-funciona" aria-labelledby="titulo-como-funciona">
       <h2 id="titulo-como-funciona">Como funciona</h2>
       <ol class="passos">
@@ -68,20 +83,20 @@
       </ol>
     </section>
 
-    <!-- 4. Faixa final amarela com o botão de entrada -->
+    <!-- 4. Faixa final amarela para entrar no grupo -->
     <section class="chamada-final" aria-labelledby="titulo-final">
-      <h2 id="titulo-final">Quer ver as ofertas de hoje?</h2>
-      <a href="#" class="botao botao--principal" data-convite>Entrar no grupo do WhatsApp</a>
+      <h2 id="titulo-final">Quer acompanhar as ofertas?</h2>
+      <a href="#" class="botao botao--laranja" data-convite>Entrar no grupo do WhatsApp</a>
     </section>
 
   </main>
 
   <!-- Rodapé com nota sobre links de afiliado -->
   <footer class="rodape">
-    <p class="rodape__aviso">
+    <p>
       <strong>Sobre os links:</strong> alguns links do grupo são de afiliado. Se você comprar por eles, o Saúde + Ofertas pode receber uma comissão, sem custo extra para você. Preços e condições são confirmados na loja no momento da compra.
     </p>
-    <p class="rodape__aviso">As informações são de divulgação e não substituem a orientação de um profissional de saúde.</p>
+    <p>As informações são de divulgação e não substituem a orientação de um profissional de saúde.</p>
     <p class="rodape__copy">&copy; 2026 Saúde + Ofertas</p>
   </footer>
 
