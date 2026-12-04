@@ -1,4 +1,4 @@
-/* Saúde + Ofertas — vitrine de campanha: laranja dominante, faixas amarelas, verde em detalhes */
+/* Saúde + Oferta — e-commerce moderno: cantos suaves, bordas finas, espaço entre elementos */
 
 :root {
   --laranja: #F46A2A;
@@ -7,7 +7,11 @@
   --creme: #FFF8ED;
   --texto: #102A21;
   --branco: #FFFFFF;
-  --espaco: clamp(18px, 5vw, 48px);
+  --linha: rgba(16, 42, 33, 0.12);
+  --raio: 18px;
+  --raio-grande: 28px;
+  --espaco: clamp(16px, 5vw, 48px);
+  --sombra: 0 1px 2px rgba(16, 42, 33, 0.06), 0 6px 18px rgba(16, 42, 33, 0.06);
 }
 
 *,
@@ -25,7 +29,7 @@ body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--texto);
   background: var(--creme);
 }
@@ -33,8 +37,7 @@ body {
 h1,
 h2,
 p,
-ol,
-ul {
+ol {
   margin: 0;
   padding: 0;
 }
@@ -50,40 +53,38 @@ code {
   border-radius: 4px;
 }
 
+a:focus-visible,
+.botao:focus-visible {
+  outline: 2px solid var(--texto);
+  outline-offset: 3px;
+}
+
 /* Botões */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
+  min-height: 52px;
   padding: 12px 28px;
-  border-radius: 6px;
-  border: 2.5px solid var(--texto);
-  font-weight: 800;
-  font-size: 17px;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: var(--texto);
+  font-weight: 700;
+  font-size: 16px;
   text-align: center;
   text-decoration: none;
   line-height: 1.2;
-  color: var(--texto);
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 4px 4px 0 var(--texto);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--sombra);
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .botao:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--texto);
+  background: #FFE07A;
 }
 
 .botao:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--texto);
-}
-
-.botao:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--texto);
-  outline-offset: 3px;
+  transform: scale(0.98);
 }
 
 .botao[aria-disabled="true"] {
@@ -92,13 +93,8 @@ a:focus-visible {
 }
 
 .botao--principal {
-  background: var(--amarelo);
   width: 100%;
-  max-width: 380px;
-}
-
-.botao--laranja {
-  background: var(--laranja);
+  max-width: 360px;
 }
 
 /* Aviso de prévia (convite não configurado) */
@@ -114,19 +110,19 @@ a:focus-visible {
   display: none;
 }
 
-/* 1. Barra compacta */
-.barra {
+/* Cabeçalho: só tipografia */
+.cabecalho {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--laranja);
-  padding: 12px var(--espaco);
-  border-bottom: 2px solid var(--texto);
+  padding: 14px var(--espaco);
+  border-bottom: 1px solid var(--linha);
 }
 
 .marca {
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--texto);
   text-decoration: none;
@@ -135,14 +131,14 @@ a:focus-visible {
 
 .marca__mais {
   color: var(--amarelo);
-  -webkit-text-stroke: 1px var(--texto);
-  paint-order: stroke fill;
 }
 
-/* 2. Primeira tela */
+/* Primeira tela: bloco laranja arredondado */
 .hero {
+  margin: 16px;
   background: var(--laranja);
-  padding: 36px var(--espaco) 48px;
+  border-radius: var(--raio-grande);
+  padding: 36px 24px 32px;
   display: flex;
   flex-direction: column;
   gap: 36px;
@@ -152,148 +148,107 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 16px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 10.5vw, 66px);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-size: clamp(34px, 9.5vw, 56px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--texto);
 }
 
 .hero__descricao {
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 18px;
   max-width: 34ch;
+  color: var(--texto);
 }
 
 /* Vitrine: um bloco grande e dois menores */
 .vitrine {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
   gap: 12px;
 }
 
 .bloco {
-  position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--creme);
-  border: 2.5px solid var(--texto);
+  gap: 10px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 18px;
   color: var(--texto);
   text-decoration: none;
-  overflow: hidden;
-  box-shadow: 4px 4px 0 var(--texto);
+  box-shadow: var(--sombra);
+  transition: transform 0.2s ease;
+}
+
+.bloco:hover {
+  transform: translateY(-2px);
 }
 
 .bloco--grande {
   grid-column: 1 / -1;
+  padding: 24px;
+  gap: 12px;
 }
 
-.bloco__foto {
-  position: relative;
-  flex: 1;
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    linear-gradient(135deg, var(--creme) 0 60%, var(--amarelo) 60% 100%);
-  border-bottom: 2.5px solid var(--texto);
-}
-
-.bloco__aviso {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--verde);
-  border: 2px dashed var(--verde);
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--creme);
-}
-
-/* Faixa com nome da categoria: legível e com recorte diagonal */
+/* Nome da categoria com destaque amarelo atrás */
 .bloco__nome {
-  position: relative;
-  display: block;
+  align-self: flex-start;
   background: var(--amarelo);
-  font-weight: 900;
-  font-size: 18px;
-  letter-spacing: -0.01em;
-  padding: 10px 14px 10px;
-  clip-path: polygon(0 0, 100% 0, 100% 78%, 92% 100%, 0 100%);
+  color: var(--texto);
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.2;
+  padding: 4px 10px;
+  border-radius: 8px;
 }
 
 .bloco--grande .bloco__nome {
-  font-size: 24px;
-  padding: 14px 18px 16px;
+  font-size: 22px;
+  padding: 6px 12px;
 }
 
-.bloco--grande .bloco__foto {
-  min-height: 240px;
+.bloco__exemplos {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texto);
 }
 
-/* 3. Faixa amarela com recorte diagonal */
-.faixa {
-  display: flex;
-  gap: 28px;
-  overflow: hidden;
-  white-space: nowrap;
-  background: var(--amarelo);
-  border-top: 2.5px solid var(--texto);
-  border-bottom: 2.5px solid var(--texto);
-  padding: 12px 0;
-  font-size: 15px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
-  margin-bottom: -20px;
+.bloco--grande .bloco__exemplos {
+  font-size: 16px;
 }
 
-.faixa span {
-  position: relative;
-  padding-left: 22px;
-}
-
-.faixa span::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-  background: var(--verde);
-}
-
-/* 4. Como funciona */
+/* Seções de leitura em creme */
 .secao {
-  padding: 72px var(--espaco);
+  padding: 64px var(--espaco);
 }
 
 .secao h2,
 .chamada-final h2 {
-  font-size: clamp(28px, 7vw, 40px);
-  line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--texto);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .como-funciona {
   background: var(--creme);
 }
 
+/* Como funciona: um bloco branco com divisórias finas */
 .passos {
-  display: grid;
-  gap: 20px;
-  max-width: 1000px;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -301,40 +256,38 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 18px;
-  background: var(--branco);
-  border: 2px solid var(--texto);
-  box-shadow: 4px 4px 0 var(--texto);
+  padding: 18px 20px;
+}
+
+.passos li + li {
+  border-top: 1px solid var(--linha);
 }
 
 .passo__numero {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
   background: var(--verde);
   color: var(--creme);
-  font-weight: 900;
-  font-size: 18px;
-  border-radius: 50%;
+  font-weight: 700;
+  font-size: 15px;
 }
 
 .passos p {
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 16px;
 }
 
-/* 5. Faixa final amarela */
+/* Botão de entrada */
 .chamada-final {
-  background: var(--amarelo);
-  border-top: 2.5px solid var(--texto);
-  padding: 64px var(--espaco);
+  padding: 16px var(--espaco) 56px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 20px;
 }
 
 .chamada-final h2 {
@@ -345,11 +298,16 @@ a:focus-visible {
 .rodape {
   padding: 32px var(--espaco) 40px;
   background: var(--creme);
+  border-top: 1px solid var(--linha);
   color: var(--texto);
   font-size: 14px;
   display: grid;
   gap: 12px;
-  border-top: 4px solid var(--verde);
+}
+
+.rodape__marca {
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .rodape strong {
@@ -357,19 +315,30 @@ a:focus-visible {
 }
 
 .rodape__copy {
-  opacity: 0.8;
+  opacity: 0.75;
   margin-top: 4px;
 }
 
 /* Telas maiores */
 @media (min-width: 600px) {
-  .passos {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .passos li {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .passos li + li {
+    border-top: none;
+    border-left: 1px solid var(--linha);
+  }
+
+  .passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 960px;
+  }
+
+  .passos li + li {
+    border-left: 1px solid var(--linha);
   }
 }
 
@@ -378,19 +347,20 @@ a:focus-visible {
     font-size: 18px;
   }
 
-  .barra {
-    padding: 14px 40px;
+  .cabecalho {
+    padding: 16px 40px;
   }
 
   .marca {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .hero {
+    margin: 24px 40px;
     flex-direction: row;
     align-items: center;
     gap: 56px;
-    padding: 72px 40px 88px;
+    padding: 64px 56px;
   }
 
   .hero__texto {
@@ -398,13 +368,12 @@ a:focus-visible {
   }
 
   .hero h1 {
-    font-size: clamp(48px, 5.6vw, 72px);
+    font-size: clamp(44px, 5vw, 64px);
   }
 
   .vitrine {
     flex: 1 1 0;
     max-width: 520px;
-    grid-template-columns: 1fr 1fr;
   }
 
   .botao--principal {
@@ -416,7 +385,7 @@ a:focus-visible {
   }
 
   .chamada-final {
-    padding: 80px 40px;
+    padding: 24px 40px 80px;
   }
 
   .rodape {
@@ -429,7 +398,8 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 
-  .botao {
+  .botao,
+  .bloco {
     transition: none;
   }
 }
